@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Ошибка сервера | Task Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f2f2f2 0%, #e8e8e8 50%, #eeeeee 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .error-container {
+            text-align: center;
+            color: #2c2c2c;
+            z-index: 2;
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(220, 220, 220, 0.5);
+            max-width: 600px;
+        }
+
+        .logo-header {
+            margin-bottom: 2rem;
+        }
+
+        .logo-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #4a4a4a;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .logo-subtitle {
+            font-size: 1rem;
+            color: #8a8a8a;
+            font-style: italic;
+        }
+
+        .error-code {
+            font-size: 7rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: #4a4a4a;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            25% { transform: translate(-2px, 2px); }
+            50% { transform: translate(2px, -2px); }
+            75% { transform: translate(-2px, -2px); }
+        }
+
+        .error-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            color: #5a5a5a;
+        }
+
+        .error-message {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #6a6a6a;
+            line-height: 1.6;
+        }
+
+        .server-animation {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            animation: server 3s infinite;
+            color: #5a5a5a;
+        }
+
+        @keyframes server {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(5deg); }
+            75% { transform: scale(1.1) rotate(-5deg); }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #5a5a5a;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #5a5a5a;
+            border: 2px solid #b8b8b8;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: #4a4a4a;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f8f8;
+        }
+
+        .floating-bug {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.08;
+            animation: bug 8s infinite ease-in-out;
+            z-index: 1;
+            color: #4a4a4a;
+        }
+
+        @keyframes bug {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 30px) rotate(90deg); }
+            50% { transform: translate(30px, 60px) rotate(180deg); }
+            75% { transform: translate(-20px, 40px) rotate(270deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="error-container">
+    <div class="logo-header">
+        <div class="logo-title">TASK TRACKER</div>
+        <div class="logo-subtitle">by almanoff</div>
+    </div>
+
+    <div class="server-animation">💥</div>
+    <div class="error-code">500</div>
+    <h1 class="error-title">Внутренняя ошибка сервера</h1>
+    <p class="error-message">
+        Произошла внутренняя ошибка сервера.
+    </p>
+    <div class="action-buttons">
+        <button onclick="location.reload()" class="btn btn-secondary">Обновить страницу</button>
+    </div>
+</div>
+</body>
+</html>

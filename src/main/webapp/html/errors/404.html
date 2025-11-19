@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Не найдено | Task Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f8f8 0%, #eaeaea 50%, #f2f2f2 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .error-container {
+            text-align: center;
+            color: #2c2c2c;
+            z-index: 2;
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(220, 220, 220, 0.5);
+            max-width: 600px;
+        }
+
+        .logo-header {
+            margin-bottom: 2rem;
+        }
+
+        .logo-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #4a4a4a;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .logo-subtitle {
+            font-size: 1rem;
+            color: #8a8a8a;
+            font-style: italic;
+        }
+
+        .error-code {
+            font-size: 7rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: #4a4a4a;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .error-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            color: #5a5a5a;
+        }
+
+        .error-message {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #6a6a6a;
+            line-height: 1.6;
+        }
+
+        .search-animation {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            animation: search 4s infinite;
+            color: #5a5a5a;
+        }
+
+        @keyframes search {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-15px) rotate(-8deg); }
+            75% { transform: translateX(15px) rotate(8deg); }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #5a5a5a;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #5a5a5a;
+            border: 2px solid #b8b8b8;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: #4a4a4a;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f8f8;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.08;
+            animation: float 10s infinite ease-in-out;
+            z-index: 1;
+            color: #4a4a4a;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(80px, 40px) rotate(120deg); }
+            66% { transform: translate(40px, 80px) rotate(240deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="error-container">
+    <div class="logo-header">
+        <div class="logo-title">TASK TRACKER</div>
+        <div class="logo-subtitle">by almanoff</div>
+    </div>
+
+    <div class="search-animation">🔍</div>
+    <div class="error-code">404</div>
+    <h1 class="error-title">Страница не найдена</h1>
+    <p class="error-message">
+        Запрашиваемая страница не существует или была перемещена.
+        Проверьте правильность URL или вернитесь на главную страницу.
+    </p>
+    <div class="action-buttons">
+        <a href="javascript:history.back()" class="btn btn-secondary">Назад</a>
+    </div>
+</div>
+</body>
+</html>

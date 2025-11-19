@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>401 - Неавторизован | Task Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 50%, #f0f0f0 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .error-container {
+            text-align: center;
+            color: #2c2c2c;
+            z-index: 2;
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(220, 220, 220, 0.5);
+            max-width: 600px;
+        }
+
+        .logo-header {
+            margin-bottom: 2rem;
+        }
+
+        .logo-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #4a4a4a;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .logo-subtitle {
+            font-size: 1rem;
+            color: #8a8a8a;
+            font-style: italic;
+        }
+
+        .error-code {
+            font-size: 7rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: #4a4a4a;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .error-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            color: #5a5a5a;
+        }
+
+        .error-message {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #6a6a6a;
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #5a5a5a;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #5a5a5a;
+            border: 2px solid #b8b8b8;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: #4a4a4a;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f8f8;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.1;
+            animation: float 8s infinite ease-in-out;
+            z-index: 1;
+            color: #4a4a4a;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="error-container">
+    <div class="logo-header">
+        <div class="logo-title">TASK TRACKER</div>
+        <div class="logo-subtitle">by almanoff</div>
+    </div>
+
+    <div class="error-code">401</div>
+    <h1 class="error-title">Требуется авторизация</h1>
+    <p class="error-message">
+        Для доступа к этой странице необходимо войти в систему.
+        Пожалуйста, авторизуйтесь чтобы продолжить работу.
+    </p>
+    <div class="action-buttons">
+        <a href="/login" class="btn btn-primary">Войти в систему</a>
+        <a href="/" class="btn btn-secondary">На главную</a>
+    </div>
+</div>
+</body>
+</html>
